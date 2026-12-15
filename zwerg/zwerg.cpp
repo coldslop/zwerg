@@ -10,8 +10,9 @@
 using namespace std;
 
 string v = "261215";
+zwerg z;
 
-bool docommand(string cmd) {
+bool docmd(string cmd) {
     return true;
 }
 
@@ -26,16 +27,26 @@ void uci() {
 
 int main()
 {
+    int state = 0;
+    
+    while (true){
+
+
     string command;
     getline(cin, command);
     if (command == "uci") {
         uci();
+        state = 1;
     }
     else if (command == "isready") {
         initialize();
     }
-    else {
-        docommand(command);
+    else if(command == "datagen") {
     }
-    main();
+
+    else {
+        docmd(command);
+    }
+
+    }
 }
