@@ -9,6 +9,8 @@
 
 using namespace std;
 
+string v = "261215";
+
 bool docommand(string cmd) {
     return true;
 }
@@ -18,7 +20,7 @@ void initialize() {
 }
 
 void uci() {
-    cout << "id name zwerg\nid author coldslop\n";
+    cout << "id name zwerg\nid author coldslop\nid version " + v + "\n";
     cout << "uciok" << endl;
 }
 
