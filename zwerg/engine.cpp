@@ -3,9 +3,9 @@
 #include "engine.h"
 #include <iostream>
 using namespace std;
-bool datagen = false;
+bool datagen = false; //idk man
 bool zwerg::init() {
-	cout << "isready" << endl;
+	cout << "readyok" << endl;
 	return true;
 }
 
