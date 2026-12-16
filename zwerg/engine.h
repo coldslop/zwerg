@@ -4,5 +4,6 @@ using namespace std;
 
 class zwerg {
 public:
-	bool init(bool datagen);
+	bool init();
+	bool datagen = false;
 };

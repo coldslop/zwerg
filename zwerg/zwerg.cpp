@@ -26,6 +26,7 @@ void uci() {
 bool docmd(string cmd) {
 	
 	if(cmd == "uci") uci();
+	else if (cmd == "isready") z.init();
 
 
     return true;
