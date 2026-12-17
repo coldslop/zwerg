@@ -9,7 +9,7 @@
 
 using namespace std;
 
-string v = "261216";
+string v = "261217";
 zwerg z;
 
 
@@ -31,6 +31,9 @@ bool docmd(string cmd) {
 
     return true;
 }
+bool splitcmd(string cmd) {
+	return true;
+}
 
 
 
@@ -39,21 +42,7 @@ int main()
     string in;
 	while (true) {
 		getline(cin, in);
-		docmd(in);
-		/*
-		if (in == "uci") {
-			uci();
-			state = 1;
-		}
-		else if (in == "isready") {
-			initialize();
-		}
-		else if (in == "datagen") {
-		}
-
-		else {
-			docmd(in);
-		}
-		*/
+		if (in.find(' ')) splitcmd(in);
+		else docmd(in);
 	}
 }
