@@ -12,20 +12,16 @@ using namespace std;
 string v = "261217";
 zwerg z;
 
-
-
-void initialize() {
-    cout << "readyok" << endl;
-}
-
 void uci() {
     cout << "id name zwerg\nid author coldslop\nid version " + v + "\n";
-	cout << "option name datagen type check default false\n";
+	//cout << "option name datagen type check default false\n";
     cout << "uciok" << endl;
 }
+
+
 bool docmd(string cmd) {
 	
-	if(cmd == "uci") uci();
+	if(cmd == "uci")  uci();
 	else if (cmd == "isready") z.init();
 
 
