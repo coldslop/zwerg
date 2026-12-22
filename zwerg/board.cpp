@@ -1,8 +1,19 @@
-// fen importer of questionable integrity goes here
+#include <string>
+#include "board.h"
+#include <iostream>
+using namespace std;
 
-struct board {
-	int b[64];
-	int t;
-	int ep;
-	int c;
-};
+
+
+int board::clear() {
+memset(b, 0, sizeof(b));
+t = 1;
+ep =-1;
+c = 0;
+cout << t << endl; // does not work
+return 1;
+}
+
+
+
+

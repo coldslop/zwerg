@@ -1,16 +1,17 @@
-//uci
 
 #include <iostream>
 #include <vector>
 #include <string>
 #include "engine.h"
+#include "board.h"
 
 
 
 using namespace std;
 
-string v = "261217";
+string v = "261222";
 zwerg z;
+board b;
 
 void uci() {
     cout << "id name zwerg\nid author coldslop\nid version " + v + "\n";
@@ -21,8 +22,9 @@ void uci() {
 
 bool docmd(string cmd) {
 	
-	if(cmd == "uci")  uci();
+	if (cmd == "uci")  uci();
 	else if (cmd == "isready") z.init();
+	else if (cmd == "clear") b.clear();
 
 
     return true;
@@ -38,7 +40,7 @@ int main()
     string in;
 	while (true) {
 		getline(cin, in);
-		if (in.find(' ')) splitcmd(in);
+		if (in.find(' ') != string::npos) splitcmd(in);
 		else docmd(in);
 	}
 }
