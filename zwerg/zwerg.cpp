@@ -11,7 +11,7 @@ using namespace std;
 
 string v = "261222";
 zwerg z;
-board b;
+board pos;
 
 void uci() {
     cout << "id name zwerg\nid author coldslop\nid version " + v + "\n";
@@ -24,13 +24,13 @@ bool docmd(string cmd) {
 	
 	if (cmd == "uci")  uci();
 	else if (cmd == "isready") z.init();
-	else if (cmd == "clear") b.clear();
+	else if (cmd == "clear") pos.clear();
 
 
     return true;
 }
 bool splitcmd(string cmd) {
-	b.fenl(cmd);
+	pos.fenl(cmd);
 	return true;
 }
 
