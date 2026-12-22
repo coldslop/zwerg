@@ -30,6 +30,7 @@ bool docmd(string cmd) {
     return true;
 }
 bool splitcmd(string cmd) {
+	b.fenl(cmd);
 	return true;
 }
 
