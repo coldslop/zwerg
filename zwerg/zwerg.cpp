@@ -11,7 +11,7 @@ using namespace std;
 
 string v = "261222";
 zwerg z;
-board pos;
+board p;
 
 void uci() {
     cout << "id name zwerg\nid author coldslop\nid version " + v + "\n";
@@ -24,13 +24,25 @@ bool docmd(string cmd) {
 	
 	if (cmd == "uci")  uci();
 	else if (cmd == "isready") z.init();
-	else if (cmd == "clear") pos.clear();
+	else if (cmd == "clear") p.clear();
 
 
     return true;
 }
 bool splitcmd(string cmd) {
-	pos.fenl(cmd);
+	string cmdbase = cmd.substr(0, cmd.find(' '));
+	cmd = cmd.erase(0, cmd.find(' ') + 1);
+	if (cmdbase == "position") {
+		if (cmd == "startpos") p.fenl("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+		else {
+			if (cmd.find("fen") != string::npos) {
+				cmd = cmd.erase(0, cmd.find(' ') + 1);
+				if (cmd.find("moves") == string::npos) p.fenl(cmd);
+			}
+			
+		}
+	}
+	//p.fenl(cmd);
 	return true;
 }
 

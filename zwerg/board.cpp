@@ -25,16 +25,10 @@ bool board::fenl(string f) {
 				idxb++;
 			}
 		}
-
-
 		i++;
 	}
+
+
 	for (int j = 0; j < 64; j++) cout << b[j] << "\n";
-
-
-
-
-
-
 	return true;
 }
