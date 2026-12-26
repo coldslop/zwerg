@@ -28,7 +28,11 @@ bool board::fenl(string f) {
 		}
 		i++;
 	}
-
+	i++;
+	if (f[i] == 'b') t = -1;
+	else t = 1;
+	i++;
+	i++;
 
 	for (int j = 0; j < 64; j++) cout << b[j] << "\n";
 	return true;
