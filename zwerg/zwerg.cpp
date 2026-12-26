@@ -9,7 +9,7 @@
 
 using namespace std;
 
-string v = "261222";
+string v = "261226";
 zwerg z;
 board p;
 
@@ -25,6 +25,7 @@ bool docmd(string cmd) {
 	if (cmd == "uci")  uci();
 	else if (cmd == "isready") z.init();
 	else if (cmd == "clear") p.clear();
+	else if (cmd == "ucinewgame") p.clear(), z.clear();
 
 
     return true;

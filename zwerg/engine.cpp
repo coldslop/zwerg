@@ -10,4 +10,7 @@ bool zwerg::init() {
 	cout << "readyok" << endl;
 	return true;
 }
-
+bool zwerg::clear() {
+	// later clear history and tt and chached movegen stuff and also other things
+	return true;
+}
