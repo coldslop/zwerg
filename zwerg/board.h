@@ -6,8 +6,11 @@ class board {
 		int b[64];
 		int t;
 		int ep;
-		int cl;
-		int ca;
+		int c;
+		bool cwk;
+		bool cwq;
+		bool cbk;
+		bool cbq;
 		void clear();
 		bool fenl(string f);
 };
