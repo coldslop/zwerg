@@ -8,7 +8,7 @@ using namespace std;
 void board::clear() {
 memset(b, 0, sizeof(b));
 t = 1;
-ep =-1;//what if I included ep as 0th entry in the board array instead
+ep =-1;
 c = 0;
 cwk = false;
 cwq = false;
@@ -43,9 +43,18 @@ bool board::fenl(string f) {
 	if (tmp.find('k') != string::npos) cbk = true;
 	if (tmp.find('q') != string::npos) cbq = true;
 	i++;
-
-
+	tmp = "";
+	while (f[i] != ' ') tmp = tmp + f[i], i++;
+	if (tmp == "-") ep = -1;
+	else ep = stoi(tmp);
+	i++;
+	tmp = "";
+	while (f[i] != ' ') tmp = tmp + f[i], i++;
+	c = stoi(tmp);
 	for (int j = 0; j < 64; j++) cout << b[j] << "\n";
-	cout << "\n\n" << cwk << cwq << cbk << cbq << endl;
+	cout << "\n\n" << cwk << cwq << cbk << cbq <<"\n" << ep << "\n" << c<< endl;
+	return true;
+}
+bool board::moves(string mv) {
 	return true;
 }
