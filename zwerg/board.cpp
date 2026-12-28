@@ -8,7 +8,7 @@ using namespace std;
 void board::clear() {
 memset(b, 0, sizeof(b));
 t = 1;
-ep =-1;// ep is hard bc in scratch obv everything starts at 1 rather than 0 so you could do ep = 0 and it would mean no ep but here since index 0 exists well now what, do I got in the negatives or
+ep =-1;//what if I uncluded ep as 0th entry in the board array instead
 c = 0;
 cwk = false;
 cwq = false;
@@ -37,12 +37,15 @@ bool board::fenl(string f) {
 	i++;
 	i++;
 	string tmp = "";
-	while (f[i] != ' ') tmp = tmp + f[i];
-	cwk = (tmp.find('K') != string::npos);
-	cwk = (tmp.find('Q') != string::npos);
-	cwk = (tmp.find('k') != string::npos);
-	cwk = (tmp.find('q') != string::npos);
+	while (f[i] != ' ') tmp = tmp + f[i], i++;
+	 if (tmp.find('K') != string::npos) cwk = true;
+	if (tmp.find('Q') != string::npos) cwq = true;
+	if (tmp.find('k') != string::npos) cbk = true;
+	if (tmp.find('q') != string::npos) cbq = true;
+	i++;
+
 
 	for (int j = 0; j < 64; j++) cout << b[j] << "\n";
+	cout << "\n\n" << cwk << cwq << cbk << cbq << endl;
 	return true;
 }

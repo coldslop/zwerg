@@ -9,12 +9,12 @@
 
 using namespace std;
 
-string v = "261226";
+string v = "261228";
 zwerg z;
 board p;
 
 void uci() {
-    cout << "id name zwerg\nid author coldslop\nid version " + v + "\n";
+    cout << "id name zwerg v" + v + "\nid author coldslop\n";
 	//cout << "option name datagen type check default false\n";
     cout << "uciok" << endl;
 }
@@ -26,6 +26,10 @@ bool docmd(string cmd) {
 	else if (cmd == "isready") z.init();
 	else if (cmd == "clear") p.clear();
 	else if (cmd == "ucinewgame") p.clear(), z.clear();
+
+
+
+	else cout << "info string unknown command";
 
 
     return true;
