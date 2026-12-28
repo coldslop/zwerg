@@ -43,6 +43,7 @@ bool splitcmd(string cmd) {
 			if (cmd.find("fen") != string::npos) {
 				cmd = cmd.erase(0, cmd.find(' ') + 1);
 				if (cmd.find("moves") == string::npos) p.fenl(cmd);
+				//else p.fenl() //fen loader should be solid enough to just take it since itd just ignore the aditional stuff at the end. could parse in that func at the end. means I could maybe get rid of this if I think
 			}
 			
 		}

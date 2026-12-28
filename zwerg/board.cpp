@@ -5,6 +5,10 @@ using namespace std;
 
 
 
+int notation(string sq) {
+	return  (sq[0] - 'a')+ 8*(7-(sq[1]-'1'));
+}
+
 void board::clear() {
 memset(b, 0, sizeof(b));
 t = 1;
@@ -17,17 +21,14 @@ cbq = false;
 }
 
 bool board::fenl(string f) {
-	memset(b, 0, sizeof(b));
+	board::clear();
 	string m = "J--------M--I-HLK---------------D--------A--E-FBC";//big smart
 	int i = 0;
 	int idxb = 0;
 	while (f[i] != ' ') {
 		if (f[i] != '/') {
 			if (isdigit(f[i])) idxb += f[i] - '0';
-			else {
-				b[idxb] = m[(f[i] - 66)] - 71;
-				idxb++;
-			}
+			else b[idxb] = m[(f[i] - 66)] - 71, idxb++; //these nuts can overflow lowk
 		}
 		i++;
 	}
@@ -45,14 +46,14 @@ bool board::fenl(string f) {
 	i++;
 	tmp = "";
 	while (f[i] != ' ') tmp = tmp + f[i], i++;
-	if (tmp == "-") ep = -1;
-	else ep = stoi(tmp);
+	if (tmp != "-") ep = notation(tmp);
 	i++;
 	tmp = "";
 	while (f[i] != ' ') tmp = tmp + f[i], i++;
 	c = stoi(tmp);
 	for (int j = 0; j < 64; j++) cout << b[j] << "\n";
-	cout << "\n\n" << cwk << cwq << cbk << cbq <<"\n" << ep << "\n" << c<< endl;
+	cout << "\n" << cwk << cwq << cbk << cbq <<"\n" << ep << "\n" << c<< endl;
+	//cout << notation("a8") << "\n" << notation("h1");
 	return true;
 }
 bool board::moves(string mv) {
