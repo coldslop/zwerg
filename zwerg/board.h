@@ -13,5 +13,5 @@ class board {
 		bool cbq;
 		void clear();
 		bool fenl(string f);
-		bool moves(string mv);
+		bool move(string mv);
 };

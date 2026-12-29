@@ -56,6 +56,21 @@ bool board::fenl(string f) {
 	//cout << notation("a8") << "\n" << notation("h1");
 	return true;
 }
-bool board::moves(string mv) {
+bool board::move(string mv) {
+	//if (mv.length() == 5);//promotion
+	int fr = notation(mv.substr(0, 2));
+	int to = notation(mv.substr(2, 2));
+	if (b[fr] * t == 1 );
+
+
+
+
+
+
+	t = -t;
+
+
+
+
 	return true;
 }
