@@ -60,6 +60,7 @@ bool board::move(string mv) {
 	//if (mv.length() == 5);//promotion
 	int fr = notation(mv.substr(0, 2));
 	int to = notation(mv.substr(2, 2));
+
 	//if (b[fr] * t == 1 or b[to] != 0);
 	if (to == 0 or fr == 0)cbq = false;
 	if (to == 7 or fr == 7)cbk = false;
@@ -68,6 +69,9 @@ bool board::move(string mv) {
 
 	if(b[fr] == 6)cwk = false, cwq = false;
 	if (b[fr] == -6)cbk = false, cbq = false;
+	
+
+	if (fr - to == 16 * t and b[fr] * t == 1) ep = (to + fr) / 2;
 
 
 	if (true);
