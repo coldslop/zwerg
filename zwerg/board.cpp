@@ -57,20 +57,17 @@ bool board::fenl(string f) {
 	return true;
 }
 bool board::move(string mv) {
-	
-	//if (mv.length() == 5);//promotion
+	if (mv.length() == 5);
 	int fr = notation(mv.substr(0, 2));
 	int to = notation(mv.substr(2, 2));
 	bool capt = false;
 	if (b[to] != 0) capt = true;
 	bool pawn = false;
 	if (b[fr] * t == 1) pawn = true;
-	
 	if (to == 0 or fr == 0)cbq = false;
 	if (to == 7 or fr == 7)cbk = false;
 	if (to == 56 or fr == 56)cwq = false;
 	if (to == 63 or fr == 63)cwk = false;
-
 	if(b[fr] == 6)cwk = false, cwq = false;
 	if (b[fr] == -6)cbk = false, cbq = false;
 	
@@ -81,6 +78,15 @@ bool board::move(string mv) {
 	if (capt or pawn)c = 0;
 
 	if (b[fr] * t == 6 and abs(fr - to) == 2) {
+		if (fr == 60) {
+			if (to == 62) b[62] = 6, b[60] = 0, b[61] = 4, b[63] = 0;
+			else b[58] = 6, b[60] = 0, b[59] = 4, b[56] = 0;
+		} else if (fr == 4) {
+			if (to == 6) b[6] = -6, b[4] = 0, b[5] = -4, b[7] = 0;
+			else b[2] = -6, b[4] = 0, b[3] = -4, b[0] = 0;
+		}
+	}
+	else if (pawn and (to < 8 or to > 55)) {
 
 	}
 	else {
