@@ -53,11 +53,13 @@ bool board::fenl(string f) {
 	c = stoi(tmp);
 	for (int j = 0; j < 64; j++) cout << b[j] << "\n";
 	cout << "\n" << cwk << cwq << cbk << cbq <<"\n" << ep << "\n" << c<< endl;
-	//cout << notation("a8") << "\n" << notation("h1");
 	return true;
 }
 bool board::move(string mv) {
-	if (mv.length() == 5);
+	int prom;
+	string map = "3-----------2--54";
+	if (mv.length() == 5) prom = (map[mv[4] - 'b'] - '0') * t;
+	int tpep = ep;
 	int fr = notation(mv.substr(0, 2));
 	int to = notation(mv.substr(2, 2));
 	bool capt = false;
@@ -87,11 +89,15 @@ bool board::move(string mv) {
 		}
 	}
 	else if (pawn and (to < 8 or to > 55)) {
-
+		b[to] = prom;
+		b[fr] =0;
 	}
 	else {
 		b[to] = b[fr];
 		b[fr] = 0;
+		if (pawn and not(capt) and to == tpep) {
+			//
+		}
 	}
 	
 
